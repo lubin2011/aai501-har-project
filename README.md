@@ -7,12 +7,14 @@ AAI 501, University of San Diego. Instructor: David Friesen.
 | Name | Contribution |
 |---|---|
 | Francois Lubin | Classification and feature selection. Data setup and checks, baseline models, volunteer-wise tuning, feature selection, and per-volunteer error analysis (Notebooks 01, 02, 02b); Methods and Results sections for classification and feature selection |
-| Lernik Avetisyan | PCA, K-Means and Ward hierarchical clustering, cluster-distance classification, and participant-aware validation |
-| Alex Denbaugh | Neural network (MLP) comparison with the other models; assembling the final report (introduction, related work, discussion, limitations, references) and leading the presentation |
+| Lernik Avetisyan | PCA, K-Means and Ward hierarchical clustering, cluster-distance classification, and participant-aware validation (Notebook 03) |
+| Alex Denbaugh | Neural network (MLP) comparison with the other models (Notebook 04); assembling the final report (introduction, related work, discussion, limitations, references) and leading the presentation |
 
 We compare classification, clustering, and feature selection methods for recognizing six
 activities (walking, walking upstairs, walking downstairs, sitting, standing, laying) from
 smartphone accelerometer and gyroscope features.
+
+The final report is in the `report/` folder.
 
 ## Setup
 
@@ -41,7 +43,7 @@ smartphone accelerometer and gyroscope features.
 | `02_tuning_and_feature_selection.ipynb` | Volunteer-wise tuning (GroupKFold); accuracy per test volunteer; random forest feature ranking with and without removing correlated features; accuracy vs. number of features |
 | `02b_volunteer_error_analysis.ipynb` | Why test volunteers 9 and 10 score lowest: per-person confusion matrices, error types, errors over time, phone-orientation (gravity) features |
 | `03_clustering_and_pca.ipynb` | PCA (90% variance), K-Means and Ward clustering, moving/stationary grouping, held-out participant evaluation, and cluster-distance classification |
-| 04_neural_network.ipynb | Neural network (MLP): baseline and architecture variants (shallow, deep, L2-regularized); per-volunteer accuracy; sitting vs. standing errors; MLP on 561 features, 150 decorrelated features, and 63 PCA components |
+| `04_neural_network.ipynb` | Neural network (MLP): baseline and architecture variants (shallow, deep, L2-regularized); per-volunteer accuracy; sitting vs. standing errors; MLP on 561 features, 150 decorrelated features, and 63 PCA components |
 
 ### Running the PCA and clustering notebook
 
@@ -95,10 +97,10 @@ The clustering results reflect broad moving and stationary activity groups rathe
 |---|---|---|---|
 | MLP (128, 64), alpha = 0.01 | 561 (all) | 0.947 | 0.947 |
 | MLP (128, 64) | 561 (all) | 0.944 | 0.944 |
-| MLP (128, 64) | 150 decorrelated | 0.940 | 0.940 |
+| MLP (128, 64) | 150 decorrelated | 0.932 | 0.931 |
 | MLP (128, 64) | 63 PCA components | 0.916 | 0.916 |
 
-All MLP variants scored within about half a point of each other, and none outperformed logistic regression (95.5%) or the tuned SVM (95.6%). Sitting vs. standing accounts for about half of all MLP errors.
+The four MLP designs on all 561 features scored within about half a point of each other (over 5 random seeds, the baseline averaged 94.46% and the regularized network 94.42%), and none outperformed logistic regression (95.5%) or the tuned SVM (95.6%). Sitting vs. standing accounts for about half of all MLP errors.
 
 ## Data source
 
